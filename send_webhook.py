@@ -1,4 +1,5 @@
 import os
+import random
 import sys
 import time
 
@@ -9,13 +10,25 @@ from dotenv import load_dotenv
 load_dotenv()
 WEBHOOK_URL = os.getenv("WEBHOOK_URL")
 
+MESSAGES = [
+    "今日もここまで来られたの、えらいよ ☕️",
+    "深呼吸しよ。大丈夫、ゆっくりでいい 🌿",
+    "疲れたら休んでいいんだよ。自分にやさしくね 🫧",
+    "小さな一歩でも前進。ちゃんと進んでるよ 👣",
+    "できない日があってもOK。あなたの価値は変わらないよ 🌙",
+    "無理しすぎないでね。あなたはもう十分がんばってる 💛",
+    "今のあなたに、そっとエールを送るよ 🕊️",
+]
+
 
 def send_discord_webhook() -> None:
     if not WEBHOOK_URL:
         print("環境変数 WEBHOOK_URL が設定されていません。", file=sys.stderr)
         sys.exit(1)
 
-    payload = {"content": "5分経ったよ！"}
+    message = random.choice(MESSAGES)
+    print(f"送信メッセージ: {message}")
+    payload = {"content": message}
 
     try:
         response = requests.post(WEBHOOK_URL, json=payload, timeout=10)
@@ -40,9 +53,12 @@ if __name__ == "__main__":
         print("環境変数 WEBHOOK_URL が設定されていません。", file=sys.stderr)
         sys.exit(1)
 
-    schedule.every(5).minutes.do(send_discord_webhook)
-    print("5分ごとの定期送信を開始しました。終了するには Ctrl+C を押してください。")
+    schedule.every(3).minutes.do(send_discord_webhook)
+    print("3分ごとの定期送信を開始しました。終了するには Ctrl+C を押してください。")
 
-    while True:
-        schedule.run_pending()
-        time.sleep(1)
+    try:
+        while True:
+            schedule.run_pending()
+            time.sleep(1)
+    except KeyboardInterrupt:
+        print("\n停止しました。")

@@ -1,6 +1,6 @@
 # Discord Webhook 定期送信（Python）
 
-Python から Discord の Webhook に、**5分おき**にメッセージ（`5分経ったよ！`）を送信するスクリプトです。  
+Python から Discord の Webhook に、**3分おき**に「メンタルを支える優しいメッセージ」を**ランダム**で送信するスクリプトです。  
 `requests` で送信し、`python-dotenv` で `.env` から Webhook URL を読み込み、`schedule` で定期実行します。
 
 ## 必要環境
@@ -29,11 +29,11 @@ WEBHOOK_URL=https://discord.com/api/webhooks/xxxxxxxxxxxxxxxx/xxxxxxxxxxxxxxxxxx
 python send_webhook.py
 ```
 
-起動すると、5分ごとに Discord へメッセージを送信します。
+起動すると、3分ごとに Discord へメッセージを送信します。送信されるメッセージは複数候補からランダムで選ばれ、ターミナルにも表示されます。
 
 ## 停止
 
-ターミナルで `Ctrl+C` を押して停止します。
+ターミナルで `Ctrl+C` を押して停止します（停止時に `停止しました。` と表示されます）。
 
 ## ファイル
 
